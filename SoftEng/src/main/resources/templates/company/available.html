@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="utf-8">
+    <title>Company Traineeship Available List</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: royalblue;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+
+
+        .custom table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-family: Arial, sans-serif;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .custom th, .custom td {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        .custom thead th {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .custom tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .custom tr:hover {
+            background-color: #e9f5ff;
+        }
+
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+
+        }
+
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+
+
+    </style>
+
+
+
+</head>
+
+<body>
+
+
+<div class="custom">
+
+    <table>
+        <tr>
+            <th>Title</th>
+            <th>Description</th>
+            <th>fromDate</th>
+            <th>toDate</th>
+            <th>Skills</th>
+            <th>Interests</th>
+
+        </tr>
+        <tr th:each="traineeship : ${available_list}">
+            <td th:text="${traineeship.title}"></td>
+            <td th:text="${traineeship.description}"></td>
+            <td th:text="${traineeship.fromDate}"></td>
+            <td th:text="${traineeship.toDate}"></td>
+            <td>
+                <ul>
+                    <li th:each="skill : ${traineeship.skills}" th:text="${skill}"></li>
+                </ul>
+            </td>
+            <td>
+                <ul>
+                    <li th:each="interest : ${traineeship.interests}" th:text="${interest}"></li>
+                </ul>
+            </td>
+        </tr>
+    </table>
+    <br>
+    <div style="text-align: center">
+        <a th:href="@{/company/Dashboard(flag='True')}" style="text-decoration: none;">Go Back</a>
+    </div>
+
+
+</div>
+
+</body>
+</html>
+
+<!--
+<td>
+    <a th:if="${traineeship.isAssigned}"
+       th:href="@{/company/Evaluate/{id}(id=${traineeship.trainId})}"
+       style="text-decoration: none;">
+        Evaluate traineeship position
+    </a>
+</td> -->
+
+

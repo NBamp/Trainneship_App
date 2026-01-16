@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8">
+    <title>Professor Evaluation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: forestgreen;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .form-container {
+            background: gray;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            width: 300px;
+        }
+
+        .form-container h2 {
+            text-align: center;
+            margin-bottom: 20px;
+
+        }
+
+        .custom {
+            text-align: center;
+        }
+
+
+
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+
+        }
+
+        input[type="text"],input[type="number"]
+        {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+            background-color: bisque;
+        }
+
+        input[type="text"]:focus,input[type="number"]
+        {
+            border-color: olive;
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: olive;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+
+
+    </style>
+
+
+
+
+</head>
+
+<body>
+<div class="custom">
+    <h1 style="text-align: center;">Professor evaluation traineeship</h1>
+
+    <div class="form-container">
+        <form action="#" th:action="@{/professor/AddEvaluation}" th:object="${evaluation}" method="post">
+            <input type="hidden" th:field="*{trainId}" />
+
+            <p>
+                <strong>StudentMotivation</strong></p>
+            <label>
+                <input  type="number" th:field="*{motivation}" placeholder="Fill in student's motivation in scale between 1 and 5" min="1" max="5"/>
+            </label>
+            <br>
+            <p>
+                <strong>StudentEffectiveness</strong></p>
+            <label>
+                <input  type="number" th:field="*{effectiveness}" placeholder="Fill in student's effectiveness in scale between 1 and 5" min="1" max="5"/>
+            </label>
+            <br>
+            <p>
+                <strong>StudentEfficiency</strong></p>
+            <label>
+                <input  type="number" th:field="*{efficiency}" placeholder="Fill in student's efficiency in scale between 1 and 5" min="1" max="5"/>
+            </label>
+            <br>
+            <p>
+                <strong>FacilitiesProvided</strong></p>
+            <label>
+                <input  type="number" th:field="*{fac_provided}" placeholder="Fill in company's facilities provided in scale between 1 and 5" min="1" max="5"/>
+            </label>
+            <p>
+            <br>
+                <strong>StudentGuidance</strong></p>
+            <label>
+                <input  type="number" th:field="*{student_guidance}" placeholder="Fill in company's student guidance in scale between 1 and 5" min="1" max="5"/>
+            </label>
+            <button type="submit">Submit</button>
+
+        </form>
+
+    </div>
+</div>
+
+</body>
+
+</html>

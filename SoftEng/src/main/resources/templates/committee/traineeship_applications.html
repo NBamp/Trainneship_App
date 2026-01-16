@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="utf-8">
+    <title>Committee Student Available List</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: midnightblue;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+
+
+        .custom table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-family: Arial, sans-serif;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .custom th, .custom td {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        .custom thead th {
+            background-color: slategray;
+            color: slategray;
+        }
+
+        .custom tr:nth-child(even) {
+            background-color: slategray;
+        }
+
+
+
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+
+        }
+
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+
+
+
+
+    </style>
+
+    <script>
+        function updateHref(selectElement) {
+            const selectedValue = selectElement.value;
+            const studentUsername = selectElement.getAttribute("data-username");
+            const link = document.getElementById("searchLink__" + studentUsername);
+            link.href = "/committee/Position/" + studentUsername + "/" + selectedValue;
+        }
+    </script>
+
+
+
+
+</head>
+
+<body>
+
+
+<div class="custom">
+
+    <table>
+        <tr>
+            <th>Title</th>
+            <th>Description</th>
+            <th>fromDate</th>
+            <th>toDate</th>
+            <th>Skills</th>
+            <th>Interests</th>
+            <th>CompanyName</th>
+
+
+        </tr>
+        <tr th:each="position : ${positions_list}">
+            <!-- Student Info Columns -->
+            <td th:text="${position.title}"></td>
+            <td th:text="${position.description}"></td>
+            <td th:text="${position.fromDate}"></td>
+            <td th:text="${position.toDate}"></td>
+            <td>
+                <ul>
+                    <li th:each="skill : ${position.skills}" th:text="${skill}"></li>
+                </ul>
+            </td>
+            <td>
+                <ul>
+                    <li th:each="interest : ${position.interests}" th:text="${interest}"></li>
+                </ul>
+            </td>
+            <td th:text="${position.companyUserName}"></td>
+            <td>
+                <form th:action="@{/committee/AssignPosition/{id}/{username}(id=${position.trainId}, username=${id})}" method="post">
+
+                    <button type="submit" style="text-decoration: none;">Assign traineeship position</button>
+                </form>
+            </td>
+
+
+
+        </tr>
+    </table>
+    <br>
+    <div style="text-align: center">
+        <a th:href="@{/committee/Dashboard}" style="text-decoration: none;">Go Back</a>
+    </div>
+    <p th:if="${MESSAGE != null and !#strings.isEmpty(MESSAGE)}" th:text="${MESSAGE}"></p>
+
+
+</div>
+
+</body>
+</html>
+
+
+
+

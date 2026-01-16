@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="utf-8">
+    <title>List for available Traineeship Positions</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: midnightblue;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+
+
+        .custom table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-family: Arial, sans-serif;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .custom th, .custom td {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        .custom thead th {
+            background-color: slategray;
+            color: white;
+        }
+
+        .custom tr:nth-child(even) {
+            background-color: slategray;
+        }
+
+        .custom tr:hover {
+            background-color: slategray;
+        }
+
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+
+        }
+
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+
+
+
+    </style>
+    <script>
+        function updateHref(selectElement) {
+            const selectedValue = selectElement.value;
+            const studentUsername = selectElement.getAttribute("data-username");
+            const link = document.getElementById("searchLink__" + studentUsername);
+            link.href = "/committee/Position/" + studentUsername + "/" + selectedValue;
+        }
+    </script>
+
+
+
+</head>
+
+<body>
+
+
+<div class="custom">
+
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Preferred Location</th>
+            <th>SKills</th>
+            <th>Interests</th>
+
+
+        </tr>
+        <tr th:each="student : ${students_list}">
+            <td th:text="${student.studentName}"></td>
+            <td th:text="${student.preferredLocation}"></td>
+            <td>
+                <ul>
+                    <li th:each="skill : ${student.skills}" th:text="${skill}"></li>
+                </ul>
+            </td>
+            <td>
+                <ul>
+                    <li th:each="interest : ${student.interests}" th:text="${interest}"></li>
+                </ul>
+            </td>
+            <!-- Dropdown and Link -->
+            <td>
+                <label th:for="'criteria__' + ${student.studentUsername}">Search by:</label>
+
+                <label>
+                    <select th:id="'criteria__' + ${student.studentUsername}"
+                            th:attr="data-username=${student.studentUsername}"
+                            onchange="updateHref(this)">
+                        <option value="interest">Interest</option>
+                        <option value="location">Location</option>
+                    </select>
+                </label>
+
+                <a th:id="'searchLink__' + ${student.studentUsername}"
+                   th:href="'/committee/Position/' + ${student.studentUsername} + '/interest'">
+                    Search Applications
+                </a>
+            </td>
+
+        </tr>
+    </table>
+    <br>
+    <div style="text-align: center">
+        <a th:href="@{/committee/Dashboard}" style="text-decoration: none;">Go Back</a>
+    </div>
+
+
+</div>
+
+</body>
+</html>
+
+
+
+<!-- <td>
+                <a th:href="@{/committee/AssignPosition/{id}(id=${traineeship.trainId})/{username}(username=${id})}" style="text-decoration: none;">Assign traineeship position</a>
+            </td> -->
+

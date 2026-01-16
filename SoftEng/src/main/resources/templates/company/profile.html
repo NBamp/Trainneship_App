@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="utf-8">
+    <title>Professor Profile</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: royalblue;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+
+
+        .custom {
+            text-align: center;
+        }
+
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+
+        }
+
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: mediumslateblue;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+
+
+    </style>
+
+
+</head>
+
+<body>
+
+
+<div class="custom">
+    <h2>Company Profile</h2>
+
+    <p><strong>Name:</strong> <span th:text="${retrieve_company.name}"></span></p>
+    <p><strong>Location:</strong> <span th:text="${retrieve_company.location}"></span></p>
+
+
+
+
+
+  <!--  <p th:if="${MESSAGE != null and !#strings.isEmpty(MESSAGE)}" th:text="${MESSAGE}"></p>  -->
+    <a th:href="@{/company/AvailableList}" style="text-decoration: none;">View list with available positions</a>
+    <br>
+    <a th:href="@{/company/AssignedList}" style="text-decoration: none;">View list with assigned positions</a>
+    <br>
+    <a th:href="@{/company/FormPosition}" style="text-decoration: none;">Add new position</a>
+    <br>
+    <a th:href="@{/company/Dashboard(flag='True')}" style="text-decoration: none;">Go Back</a>
+
+    <p th:if="${MESSAGE != null and !#strings.isEmpty(MESSAGE)}" th:text="${MESSAGE}"></p>
+
+
+
+</div>
+
+</body>
+</html>
+
